@@ -42,9 +42,7 @@ Five tabs, nothing cryptic:
 | **Actions** | Resources, torch and loathing, coach, scouting, kill all, jump to inn |
 | **Progression** | The five altar buildings, plus hero skills and memories |
 
-![Panel](docs/images/overlay-cn.png)
-
-*Panel shown with the Chinese UI — click `中` / `EN` at the top to switch it to English.*
+![Panel](docs/images/overlay-en.png)
 
 - Drag the title bar to move, drag `◢` at the bottom-right to resize; both are remembered
 - Collapsing turns the panel into a pixel torch you can drag anywhere and click to expand — the panel opens right where the torch is
