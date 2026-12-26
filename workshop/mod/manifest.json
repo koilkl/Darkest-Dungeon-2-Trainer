@@ -1,6 +1,6 @@
 {
-  "title": "希望祭坛：宽裕开局",
-  "description": "跳过教学时给 120 根蜡烛（原版 12），祭坛刷新次数 3 → 20。只改一个数据表，不动存档，装/卸都随时可逆。",
+  "title": "DD2 Companion · 宽裕开局",
+  "description": "这是修改器 DD2 Companion 的工坊宣传页，同时附带一个能直接用的轻量包。装了这个包，开局蜡烛 120（原版 12）、希望祭坛刷新次数 20（原版 3）；不装也完全能玩原版，装了也不动现有存档，卸载即恢复。完整的修改器（解锁全部、秒杀、调速度等）在 GitHub：https://github.com/koilkl/Darkest-Dungeon-2-Trainer",
   "version": "1.0.0",
   "game_mode": 0
 }

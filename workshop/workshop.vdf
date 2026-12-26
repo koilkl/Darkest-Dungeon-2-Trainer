@@ -5,9 +5,19 @@
 	"contentfolder"	"/Users/koil/Documents/Trae-CN/default/workshop/mod"
 	"previewfile"	"/Users/koil/Documents/Trae-CN/default/workshop/mod/mod_icon.png"
 	"visibility"	"0"
-	"title"		"希望祭坛：宽裕开局"
-	"description"	"开局蜡烛 12 → 120（跳过教学时给的那一笔），希望祭坛的刷新次数 3 → 20。只改 altar_of_hope_rules 一张表，不动存档，随时可卸。
+	"title"		"DD2 Companion · 宽裕开局"
+	"description"	"这是修改器 DD2 Companion 的宣传页，顺带放了个能直接用的轻量包。
 
-想把养成一次点满，那是另一个工具的事：DD2 Companion（BepInEx 修改器，不是 mod）—— https://github.com/koilkl/Darkest-Dungeon-2-Trainer"
+【这个 mod 做了什么】
+· 跳过教学时给 120 根蜡烛（原版 12）
+· 希望祭坛的刷新次数 3 → 20
+只改 altar_of_hope_rules 一张表的两个数字。不动你的存档，不装也照常玩原版，不想用了取消订阅就恢复。
+
+【想出这个 mod 的东西，是另一个工具】
+DD2 Companion —— 桌面启动器 + 游戏内面板，能解锁全部物品/英雄/记忆/外观、秒杀、调游戏速度、汉化游戏自带作弊菜单。
+它不是 mod，需要 BepInEx 注入，所以没法放工坊：
+https://github.com/koilkl/Darkest-Dungeon-2-Trainer
+
+免费、开源、无内购。喜欢就点个 Star。"
 	"changenote"	"1.0.0 首次发布"
 }
