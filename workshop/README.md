@@ -82,3 +82,11 @@ steamcmd +login <账号> +workshop_build_item workshop/workshop.vdf +quit
 | 英雄数值、技能 | `hero_*_data_export.Group.csv`、`effect_data_export.Group.csv` |
 
 改完记得同步 `manifest.json` 的 `title` / `description` / `version`，以及 `workshop.vdf` 的同名字段。
+
+## 6. 图标
+
+`mod/icon.png`（即 `mod/mod_icon.png`）用的就是修改器面板收起时那枚**像素火把徽章**，同一张图，项目只认这一个记号。
+
+- 来源：`docs/images/badge-cn.png` 原图（2940×1912）里右下角那枚徽章，`ffmpeg` 裁 280×280 后 lanczos 放大到 512×512，轻微 unsharp 收边。
+- 为什么不用生成图：生成的火把和面板里的火把不是同一个东西，玩家认图标认的是"那个火把"。
+- 要重做：从 `badge-cn.png` 再裁一次即可，别用已经 `sips -Z 1400` 压过的小图（像素边缘会被糊掉）。
