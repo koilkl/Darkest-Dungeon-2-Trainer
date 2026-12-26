@@ -23,10 +23,19 @@ The **pixel torch** in the top-left corner of the game *is* that tool — the ex
 
 ## Install (first time)
 
-1. Quit the game normally, stay signed in to Steam
-2. Double-click **DD2 Companion** (`.app` on macOS, `.exe` on Windows)
+**First, download it** — open the GitHub page, go to **Releases** in the right-hand sidebar, and pick the file for your system: `DD2Companion-macOS-arm64.dmg` for macOS (Apple silicon), `DD2Companion-Windows-x64.zip` for 64-bit Windows (unzip it to get `DD2 Companion.exe`).
+
+Download page: <https://github.com/koilkl/Darkest-Dungeon-2-Trainer/releases/latest>
+
+1. Open the **DD2 Companion** you just downloaded (`.app` on macOS, `.exe` on Windows)
+
+2. Quit the game normally, stay signed in to Steam
+
 3. Hit **Start game** — it sets everything up in the game folder on the first run, and is faster after that
+
 4. In game, press `F8` (`Fn + F8` on some Macs), or click the little **pixel torch** in the top-left corner — that's the collapsed panel
+
+If macOS refuses to open it the first time ("unidentified developer"): right-click → Open, or run `xattr -dr com.apple.quarantine "/Applications/DD2 Companion.app"`.
 
 Can't find the game? Click **Game folder** and point it at your Steam install; it remembers the choice.
 
