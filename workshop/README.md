@@ -10,7 +10,7 @@
 workshop/
 ├── mod/                                      ← 上传的就是这个文件夹
 │   ├── manifest.json                         ← 名称 / 简介 / 版本 / 模式
-│   ├── altar_of_hope_rules_data_export.Group.csv   ← 覆盖用的数据表（示例：开局蜡烛 12→120、祭坛刷新 3→20）
+│   ├── altar_of_hope_rules_data_export.Group.csv   ← 覆盖用的数据表（示例：开局蜡烛 12→60、祭坛刷新 3→20）
 │   ├── mod_icon.png                          ← 512×512 图标（工坊封面 + 游戏内列表）
 │   └── Assets/catalog.json                   ← 空目录表，游戏挂载 mod 时要用，别删
 ├── workshop.vdf                              ← steamcmd 的上传配置
@@ -30,7 +30,7 @@ workshop/
 示例里只动了两个数字：
 
 ```
-m_SkipIntroProfileValue,12,   →   120     # 跳过教学时给的蜡烛
+m_SkipIntroProfileValue,12,   →   60      # 跳过教学时给的蜡烛
 m_MaxRerollInventory,3,       →   20      # 祭坛刷新次数
 ```
 
