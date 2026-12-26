@@ -193,7 +193,7 @@ namespace DD2Companion
             { "heal", "治疗" }, { "deal", "造成" }, { "trigger", "触发" },
             { "increase", "提高" }, { "decrease", "降低" }, { "advance", "切换" },
             { "delete", "删除" }, { "take", "拍摄" }, { "refresh", "刷新" }, { "reveal", "揭示" },
-            { "enable", "启用" }, { "disable", "禁用" }, { "set", "设置" }, { "kill", "击杀" },
+            { "enable", "启用" }, { "set", "设置" }, { "kill", "击杀" },
             { "spawn", "生成" }, { "unlock", "解锁" }, { "fill", "填满" }, { "repair", "修复" },
 
             // 名词

@@ -48,7 +48,21 @@ namespace DD2Companion
         private float confirmUntil;
         private RectTransform shield;
         private GameObject canvas;
-        private static string T(string zh, string en) => Loc.Pick(zh, en);
+        // Loc 的静态构造一旦抛异常（例如词表里有重复键），整类就永久不可用，
+        // 之后每一帧 T() 都抛、面板只剩一块黑底。这里兜一层：定位失败就退回中文原文，
+        // 至少界面能画出来、能点，而不是整块黑屏。
+        private static bool locBroken;
+        private static string T(string zh, string en)
+        {
+            if (locBroken) return zh;
+            try { return Loc.Pick(zh, en); }
+            catch (Exception e)
+            {
+                locBroken = true;
+                Plugin.Log?.LogError("[汉化] 词表初始化失败，界面退回中文原文：" + e.Message);
+                return zh;
+            }
+        }
         private static GameModeType Mode => GameModeMgr.CurrentMode;
         private static bool Stable
         {
