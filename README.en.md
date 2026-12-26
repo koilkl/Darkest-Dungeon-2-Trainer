@@ -2,6 +2,8 @@
 
 A trainer for *Darkest Dungeon II*: **a small desktop launcher outside the game, a panel inside it**. Nothing in the game folder is rewritten, no mod install needed, and your current save keeps working.
 
+The **pixel torch** in the top-left corner of the game *is* that tool — when the panel is collapsed, the torch is all that's left. Click it to open, click again to collapse; wherever you drag the torch, the panel opens there.
+
 <sub>[中文](README.md) ｜ **English**</sub>
 
 **v1.0.0** ｜ Windows · macOS ｜ MIT
@@ -22,7 +24,7 @@ A trainer for *Darkest Dungeon II*: **a small desktop launcher outside the game,
 1. Quit the game normally, stay signed in to Steam
 2. Double-click **DD2 Companion** (`.app` on macOS, `.exe` on Windows)
 3. Hit **Start game** — it sets everything up in the game folder on the first run, and is faster after that
-4. In game, press `F8` (`Fn + F8` on some Macs), or click the little **pixel torch** in the top-left corner
+4. In game, press `F8` (`Fn + F8` on some Macs), or click the little **pixel torch** in the top-left corner — that's the collapsed panel
 
 Can't find the game? Click **Game folder** and point it at your Steam install; it remembers the choice.
 
