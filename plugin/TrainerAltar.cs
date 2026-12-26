@@ -441,8 +441,6 @@ namespace DD2Companion
                 Gap();
                 if (Cell(T("蜡烛清零", "Candles 0"), 3)) Act(() => SetCandles(0));
             });
-            GUILayout.Label(T("原版规则：离开祭坛前必须花完蜡烛。这里点满不扣你的蜡烛。",
-                "Vanilla rule: candles must be spent before leaving; filling here costs you none."), muted);
             EndCard();
 
             Card();
@@ -474,8 +472,6 @@ namespace DD2Companion
                     }
                 });
             }
-            GUILayout.Label(T("这五处就是游戏里希望祭坛的五块地方（众生芸芸之城 / 千涛拍岸之滨 / 天工开物之原 / 万古如一之林 / 高耸入云之峰）。选中哪一处，下面就只显示那一处的养成线。",
-                "These five are the altar's five places. Only the selected one is shown below."), muted);
             EndCard();
 
             if (altarBuilding == 0)
@@ -499,8 +495,6 @@ namespace DD2Companion
                     }
                 });
             }
-            GUILayout.Label(T("带 ✓ 的是已经点满的。一条英雄轨道会给：解锁这位英雄、本体属性、以及他的道途。",
-                "A ✓ means that track is fully unlocked. A hero track unlocks the hero, their body stats and their paths."), muted);
             EndCard();
             }
 
@@ -522,8 +516,6 @@ namespace DD2Companion
                     if (i < GeneralLines.Length - 1) Gap();
                 }
             });
-            GUILayout.Label(T("旅程＝马车装备槽与容量；资源＝开局资源与地点奖励（商人、医院、泉水等）；声望；伙伴（宠物）；渊狱之炬。",
-                "Journey = coach slots and capacity; Resourcefulness = starting resources and location rewards; Renown; Companionship (pets); Infernal Flame."), muted);
             EndCard();
             }
 
@@ -543,8 +535,6 @@ namespace DD2Companion
             });
             if (Btn(T("四类物品全部解锁（各 3 档）", "Unlock all four categories (3 tiers each)")))
                 Act(() => UnlockTableIds("unlock_table_", T("全部物品", "All items")).Replace("unlock_table_", ""));
-            GUILayout.Label(T("对应游戏里的四类奖池：饰品 / 战斗物品 / 旅馆物品 / 驿站马车装备，每类 1～3 档。",
-                "The game's four reward pools: trinkets, combat items, inn items, coach equipment; three tiers each."), muted);
             EndCard();
             }
 
@@ -557,8 +547,6 @@ namespace DD2Companion
                 int done = FillTrack(CurrentProfile(), MemoryLine.Id);
                 return T("回忆线点满 " + done + " 段。", "Recollection track filled " + done + " milestones.");
             });
-            GUILayout.Label(T("这是给英雄装备的「记忆」，长线强化属性；不是远征里的回忆神龛（那个给技能）。",
-                "These are equipable memories that buff heroes long-term — not the in-run Shrine of Reflection, which gives skills."), muted);
             EndCard();
             }
 
@@ -575,8 +563,6 @@ namespace DD2Companion
                 Gap();
                 if (Cell(T("皮肤", "Skins"), 3)) Act(() => Advance("looks"));
             });
-            GUILayout.Label(T("这一处只管外观：每位英雄的配色、武器外观与皮肤，不改任何数值。",
-                "Cosmetics only: per-hero palettes, weapon kits and skins — no stats."), muted);
             EndCard();
             }
         }

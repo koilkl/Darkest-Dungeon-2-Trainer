@@ -655,11 +655,9 @@ namespace DD2Companion
             if (Btn(T("秒杀全场敌人", "Kill all enemies now"))) Act(() => Command("strike"));
             GUILayout.Label(DesktopBridge.Lethal ? T("一击必杀已开", "one-hit kill on") : T("单点伤害倍率生效中", "damage multiplier active"), muted);
             bool lethalOn = DesktopBridge.Lethal;
-            if (GUILayout.Button(T(lethalOn ? "● 秒杀：开（敌人进场上就死）" : "○ 秒杀：关（开启后敌人进场上就死）",
-                    lethalOn ? "● Instant kill: ON (enemies die as they spawn)" : "○ Instant kill: OFF"), lethalOn ? primary : button))
+            if (GUILayout.Button(T(lethalOn ? "● 秒杀：开" : "○ 秒杀：关",
+                    lethalOn ? "● Instant kill: ON" : "○ Instant kill: OFF"), lethalOn ? primary : button))
                 Act(() => Command("kill", lethalOn ? "off" : "on"));
-            GUILayout.Label(T("开关打开后不用你动手：敌人一进战斗就自己死掉，只对敌人生效。想让它们站着挨打，就用上面的「秒杀全场敌人」点一次。",
-                "While on you do nothing: enemies die the moment they enter combat, enemies only. To wipe them once with a hit instead, use Kill all enemies now above."), muted);
             EndCard();
 
             Card();
