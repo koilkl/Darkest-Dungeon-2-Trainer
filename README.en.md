@@ -2,11 +2,11 @@
 
 A trainer for *Darkest Dungeon II*: **a small desktop launcher outside the game, a panel inside it**. Nothing in the game folder is rewritten, no mod install needed, and your current save keeps working.
 
-[中文](README.md) ｜ **🌐 English**
+<sub>[中文](README.md) ｜ **English**</sub>
 
-![version](https://img.shields.io/badge/version-1.0.0-c8a15a?style=flat-square)
-![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a6fa5?style=flat-square)
-![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)
+<img alt="version" src="https://img.shields.io/badge/version-1.0.0-c8a15a?style=flat-square" height="20">
+<img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a6fa5?style=flat-square" height="20">
+<img alt="license" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square" height="20">
 
 ![Desktop](docs/images/desktop-en.png)
 
@@ -66,7 +66,7 @@ The panel follows the game's own five altar places — pick one, and only that p
 - Candles also have `+1000`, `9999` and `reset to 0` buttons — handy when the tutorial wants you to spend them
 - After unlocking, **re-enter the altar or reload the save** for the UI to refresh — it did work
 
-> Two things people mix up: **Memories** in the Timeless Wood are equippable stat items, while **Shrines of Reflection** during a run grant **skills** — skills live on the Profile & memories tab, not in the altar. **The Recollection** is a browse-only screen and not one of the five places.
+> Two things people mix up: **Memories** in the Timeless Wood are equippable stat items; **Shrines of Reflection** during a run grant **skills**, and skills live on the Profile & memories tab, not in the altar. The **Recollection** on the main menu is a browse-only screen and not one of the five places.
 
 ## 中文 / English
 
