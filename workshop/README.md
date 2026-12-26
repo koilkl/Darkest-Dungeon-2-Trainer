@@ -91,8 +91,8 @@ steamcmd +login <账号> +workshop_build_item workshop/workshop.vdf +quit
 
 ## 6. 图标
 
-`mod/icon.png`（即 `mod/mod_icon.png`）用的就是修改器面板收起时那枚**像素火把徽章**，同一张图，项目只认这一个记号。
+`mod/mod_icon.png` 用的就是面板收起时那枚**像素火把**——和 `plugin/TrainerOverlay.cs` 里 `TorchArt()` 画的是同一份 12×16 像素格子、同一组色值，放大到 512×512（最近邻，不插值）。
 
-- 来源：`docs/images/badge-cn.png` 原图（2940×1912）里右下角那枚徽章，`ffmpeg` 裁 280×280 后 lanczos 放大到 512×512，轻微 unsharp 收边。
-- 为什么不用生成图：生成的火把和面板里的火把不是同一个东西，玩家认图标认的是"那个火把"。
-- 要重做：从 `badge-cn.png` 再裁一次即可，别用已经 `sips -Z 1400` 压过的小图（像素边缘会被糊掉）。
+- 重画：直接照 `TorchArt()` 的 rows 和色值重绘，别用平滑缩放，像素边会糊。
+- 不要用 `docs/images/badge-cn.png`：那是早期的一张截图，右下角那枚徽章不是我们的火把，看着像但不是同一个东西。
+- README 开头那张小图（`docs/images/torch-pixel.png`）也是同一份画法，只是尺寸小。

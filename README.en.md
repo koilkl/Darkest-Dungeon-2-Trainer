@@ -2,9 +2,9 @@
 
 A trainer for *Darkest Dungeon II*: **a small desktop launcher outside the game, a panel inside it**. Nothing in the game folder is rewritten, no mod install needed, and your current save keeps working.
 
-The **pixel torch** in the top-left corner of the game *is* that tool — the one below. When the panel is collapsed, the torch is all that's left. Click it to open, click again to collapse; wherever you drag the torch, the panel opens there.
+The **pixel torch** in the top-left corner of the game *is* that tool — the exact 12×16 pixel art below. When the panel is collapsed, the torch is all that's left. Click it to open, click again to collapse; wherever you drag the torch, the panel opens there.
 
-![The collapsed panel is this torch](docs/images/torch-72.png)
+![The collapsed panel is this torch](docs/images/torch-pixel.png)
 
 <sub>[中文](README.md) ｜ **English**</sub>
 
