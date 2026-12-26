@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>DD2CheatCn</AssemblyName>
+    <RootNamespace>DD2CheatCn</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>1.0.0</Version>
+    <Deterministic>true</Deterministic>
+    <!-- 游戏程序集是 .NET Framework / Mono，屏蔽跨程序集告警 -->
+    <NoWarn>CS0436;CS1701;CS1702;CS0618</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    编译依赖路径。默认按 macOS + Steam 版本来设置。
+    在别的机器 / Windows 上编译时，用命令行覆盖即可：
+      dotnet build -c Release \
+        -p:Dd2GameDir="C:\Program Files (x86)\Steam\steamapps\common\Darkest Dungeon II" \
+        -p:Dd2ManagedDir="C:\...\Darkest Dungeon II_Data\Managed"
+  -->
+  <PropertyGroup>
+    <Dd2GameDir Condition="'$(Dd2GameDir)' == ''">/Users/koil/Library/Application Support/Steam/steamapps/common/Darkest Dungeon® II</Dd2GameDir>
+    <Dd2ManagedDir Condition="'$(Dd2ManagedDir)' == ''">$(Dd2GameDir)/Darkest Dungeon II.app/Contents/Resources/Data/Managed</Dd2ManagedDir>
+    <Dd2BepInExCore Condition="'$(Dd2BepInExCore)' == ''">$(Dd2GameDir)/BepInEx/core</Dd2BepInExCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- BepInEx 核心 + Harmony（安装到游戏根目录后即存在） -->
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(Dd2BepInExCore)/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(Dd2BepInExCore)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 游戏程序集 -->
+  <ItemGroup>
+    <Reference Include="IronCrown">
+      <HintPath>$(Dd2ManagedDir)/IronCrown.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(Dd2ManagedDir)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(Dd2ManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(Dd2ManagedDir)/UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(Dd2ManagedDir)/UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(Dd2ManagedDir)/UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(Dd2ManagedDir)/Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

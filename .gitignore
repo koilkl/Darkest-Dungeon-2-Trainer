@@ -1,0 +1,11 @@
+# 构建产物
+**/bin/
+**/obj/
+# Release 打包输出
+dist/
+# macOS
+.DS_Store
+# IDE / 用户文件
+*.user
+.vs/
+.idea/
