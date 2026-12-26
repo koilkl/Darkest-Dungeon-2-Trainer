@@ -1,118 +1,141 @@
-# DD2 Companion · Darkest Dungeon II Trainer
+[简体中文](README.md) ｜ **English**
 
-A trainer for *Darkest Dungeon II*: **a small desktop launcher outside the game, a panel inside it**. Nothing in the game folder is rewritten, no mod install needed, and your current save keeps working.
+# DD2 Companion
 
-The **pixel torch** in the top-left corner of the game *is* that tool — the exact 12×16 pixel art below. When the panel is collapsed, the torch is all that's left. Click it to open, click again to collapse; wherever you drag the torch, the panel opens there.
+**A free, open-source trainer for Darkest Dungeon II: a desktop launcher plus an in-game panel.**
 
-![The collapsed panel is this torch](docs/images/torch-pixel.png)
-
-<sub>[中文](README.md) ｜ **English**</sub>
+No Workshop mod is required, no original game files are replaced, and your existing saves can be used directly.
 
 **v1.0.0** ｜ Windows · macOS ｜ MIT
 
-![Desktop](docs/images/desktop-en.png)
+[**Download the latest release**](https://github.com/koilkl/Darkest-Dungeon-2-Trainer/releases/latest) ｜ [Installation](#download-and-install) ｜ [FAQ](#faq)
+
+![DD2 Companion desktop launcher](docs/images/desktop-en.png)
 
 ## What it does
 
-- **Easier fights**: game speed, hero damage multiplier, one-hit kills, heal and stress relief
-- **Free supplies**: search any item, pick an amount, straight into the inventory
-- **Hero relations**: set how each pair in the party feels about each other
-- **Quality of life**: resources, torch and loathing, coach repairs, scouting, jump to the next inn
-- **Everything unlocked**: all five Hope Altar buildings in one click, plus hero skills and memories
-- **Chinese UI**: the panel and the game's own cheat menu can be translated — or switched back to English in one click
+- **Combat**: adjust game speed and hero damage, enable one-hit kills, and heal or relieve stress.
+- **Supplies**: search for an item, choose an amount, and add it directly to your inventory.
+- **Hero relations**: set the relationship value between each pair of heroes.
+- **Expeditions**: change resources, torch and loathing, repair the stagecoach, scout areas, and travel to the next inn.
+- **Progression**: unlock Hope Altar heroes, paths, items, memories and cosmetics, plus hero skills.
+- **Chinese UI**: switch the panel between Chinese and English, or translate the game's built-in cheat menu into Chinese.
 
-## Install (first time)
+## Download and install
 
-**First, download it** — open the GitHub page, go to **Releases** in the right-hand sidebar, and pick the file for your system: `DD2Companion-macOS-arm64.dmg` for macOS (Apple silicon), `DD2Companion-Windows-x64.zip` for 64-bit Windows (unzip it to get `DD2 Companion.exe`).
+On the GitHub repository page, find **Releases** in the right-hand sidebar and download the package for your system:
 
-Download page: <https://github.com/koilkl/Darkest-Dungeon-2-Trainer/releases/latest>
+| System | Download | After downloading |
+| --- | --- | --- |
+| macOS (Apple silicon) | `DD2Companion-macOS-arm64.dmg` | Open the dmg and drag **DD2 Companion** into Applications |
+| 64-bit Windows | `DD2Companion-Windows-x64.zip` | Unzip it to get `DD2 Companion.exe` |
 
-1. Open the **DD2 Companion** you just downloaded (`.app` on macOS, `.exe` on Windows)
+You can also go directly to the [Releases page](https://github.com/koilkl/Darkest-Dungeon-2-Trainer/releases/latest).
 
-2. Quit the game normally, stay signed in to Steam
+Once installed, follow these four steps:
 
-3. Hit **Start game** — it sets everything up in the game folder on the first run, and is faster after that
+1. **Quit the game normally** and keep Steam signed in.
+2. Open **DD2 Companion**.
+3. Click **Launch game**. The first launch installs the required components automatically; later launches use them directly.
+4. In game, press `F8` (`Fn + F8` on some Macs) or click the pixel torch to open the panel.
 
-4. In game, press `F8` (`Fn + F8` on some Macs), or click the little **pixel torch** in the top-left corner — that's the collapsed panel
+**If macOS blocks the app on first launch:** right-click the app → **Open**. If it is still blocked, run this in Terminal:
 
-If macOS refuses to open it the first time ("unidentified developer"): right-click → Open, or run `xattr -dr com.apple.quarantine "/Applications/DD2 Companion.app"`.
+```bash
+xattr -dr com.apple.quarantine "/Applications/DD2 Companion.app"
+```
 
-Can't find the game? Click **Game folder** and point it at your Steam install; it remembers the choice.
+**If the game folder is not detected:** click **Game folder** and select your Darkest Dungeon II installation directory in Steam. Your choice will be remembered.
 
-> Pressing Start while the game is running only asks you to quit first. Let it quit on its own — force-killing makes Steam relaunch a clean instance without the panel.
+> Quit the game normally before launching it through DD2 Companion. Do not force-kill the game process; Steam may otherwise relaunch a clean instance without the panel.
 
-## Using the panel
+## Open and collapse the panel
 
-Five tabs, nothing cryptic:
+- Press `F8`, or click **Collapse F8** at the top of the panel, to switch between the expanded and collapsed states.
+- Drag the title bar to move the panel and drag `◢` in the bottom-right corner to resize it. Position and size are remembered.
+- When collapsed, only this **pixel torch** remains:
 
-| Tab | What it does |
-|---|---|
-| **Party** | Game speed, damage multiplier, one-hit kills, per-hero heal and stress relief |
-| **Supplies** | Search an item → pick an amount → into the inventory |
-| **Hero relations** | Set the relation value of each hero pair |
-| **Actions** | Resources, torch and loathing, coach, scouting, kill all, jump to inn |
-| **Progression** | The five altar buildings, plus hero skills and memories |
+![The collapsed panel is this pixel torch](docs/images/torch-pixel.png)
 
-![Panel](docs/images/overlay-en.png)
+Drag the torch anywhere you like. Click it to expand the panel at that same position.
 
-- Drag the title bar to move, drag `◢` at the bottom-right to resize; both are remembered
-- Collapsing turns the panel into a pixel torch you can drag anywhere and click to expand — the panel opens right where the torch is
-- The panel opens on the main menu too; features that change the game need you to be driving, in an inn or in combat
+## Panel features
 
-## Progression · Hope Altar
+![DD2 Companion in-game panel](docs/images/overlay-en.png)
 
-The panel follows the game's own five altar places — pick one, and only that place's tracks are shown:
+| Tab | Features |
+| --- | --- |
+| **Party** | Game speed, damage multiplier, one-hit kills, healing and stress relief |
+| **Supplies** | Search for items, choose an amount, add them to the inventory |
+| **Affinity** | Adjust the relationship value between hero pairs |
+| **Actions** | Resources, torch and loathing, stagecoach, scouting, clear encounters, travel to an inn |
+| **Progression** | Hope Altar progression, hero skills and memories |
 
-| Place | What's inside |
-|---|---|
-| **Living City** | Heroes, base stats, **paths** (one track per hero, 15 of them) |
-| **Intrepid Coast** | **Stagecoach** (equipment slots and capacity), **Resources**, **Prestige**, **Pets**, **Infernal Flame** |
-| **Working Fields** | Four item pools: trinkets / combat items / inn items / stagecoach items |
-| **The Timeless Wood** | **Memories** equipped on heroes (8-step stat line) |
-| **The Mountain** | **Palettes / weapon kits / skins** — cosmetic only |
+The panel can also be opened from the main menu. Features involving the current party or expedition require you to be travelling, at an inn, or in combat.
 
-- Filling a track **costs you no candles**: they are topped up temporarily and restored afterwards
-- Candles also have `+1000`, `9999` and `reset to 0` buttons — handy when the tutorial wants you to spend them
-- After unlocking, **re-enter the altar or reload the save** for the UI to refresh — it did work
+### Hope Altar
 
-> Two things people mix up: **Memories** in the Timeless Wood are equippable stat items; **Shrines of Reflection** during a run grant **skills**, and skills live on the Profile & memories tab, not in the altar. The **Recollection** on the main menu is a browse-only screen and not one of the five places.
+The Progression tab follows the five locations in the game:
+
+| Location | Contents |
+| --- | --- |
+| **Living City** | Heroes, base stats and paths |
+| **Intrepid Coast** | Stagecoach, resources, prestige, pets and Infernal Flame |
+| **Working Fields** | Trinkets, combat items, inn items and stagecoach equipment |
+| **The Timeless Wood** | Hero memories |
+| **The Mountain** | Palettes, weapon kits and skins |
+
+Filling a progression track through the panel does not spend your existing candles. Separate `+1000`, `9999` and `Reset to 0` candle buttons are also available.
+
+If unlocked content does not appear in the game UI, **re-enter the Hope Altar or reload your save** to refresh it.
+
+> **Memories and skills are different:** the Timeless Wood contains equippable memories; Shrines of Reflection during an expedition grant skills. Recollection on the main menu is a collection screen, not one of the five Hope Altar locations.
 
 ## 中文 / English
 
-Click `中` / `EN` at the top of the panel. Desktop and in-game switch together and remember the choice — no config editing, no restart.
+Click `中` / `EN` at the top of the panel. The desktop launcher and in-game panel switch together and remember your choice—no configuration files or restart required.
 
-The game's own cheat menu (the extra buttons in the pause menu) follows the same switch: translated in Chinese, left completely untouched in English.
+The game's built-in cheat menu follows the same setting: translated in Chinese mode, untouched in English mode.
 
 ## Uninstall
 
-Delete `BepInEx/plugins/DD2Companion.dll` from the game folder — saves and settings are untouched — then drag the app to the trash.
+1. Delete `BepInEx/plugins/DD2Companion.dll` from the game folder.
+2. Delete the desktop app: move **DD2 Companion** to the Trash on macOS, or delete the extracted program files on Windows.
+
+Uninstalling does not delete your saves.
 
 ## FAQ
 
-**Q: I clicked the torch / F8 and nothing happens?**
-**A:** This game session wasn't started with the panel attached. The reliable way is to use **Start game** in the desktop app. To also get the panel when launching straight from Steam: **quit Steam completely** from its menu, then open the desktop app once — it will tell you it's set up.
+**Q: F8 or the torch does nothing?**
 
-**Q: Stuck on the title screen for a long time?**
-**A:** With Workshop mods installed the first screen is genuinely slow. Give it a minute or two instead of hitting Start again.
+**A:** The current game instance was not launched with the trainer. Click **Launch game** in the desktop app. To also enable the panel when launching directly from Steam, quit Steam completely, then open the desktop app once to complete the setup.
 
-**Q: The altar buttons say the data isn't loaded yet?**
-**A:** Enter the Hope Altar in game once, then go back to the panel.
+**Q: The game stays on the title screen for a long time?**
 
-**Q: I unlocked everything but the game looks the same?**
-**A:** Unlocks are written into the profile; the altar UI only refreshes after you re-enter it or reload the save.
+**A:** The initial load can be slow when Workshop mods are installed. Wait a minute or two instead of clicking Launch repeatedly.
 
-**Q: Is this on the Steam Workshop?**
-**A:** No. Workshop items are data mods and can't run this kind of trainer, so it's only published here.
+**Q: The altar buttons say the upgrade data has not loaded?**
 
-**Q: Will Steam ban me?**
-**A:** Single-player game, values are only changed locally, no game files are written. Still your own risk — see the disclaimer.
+**A:** Enter the Hope Altar once in game, then return to the panel.
+
+**Q: Unlocks succeeded, but nothing changed in game?**
+
+**A:** Re-enter the Hope Altar or reload your save to refresh the game UI.
+
+**Q: Why isn't the trainer published on the Steam Workshop?**
+
+**A:** Workshop data mods cannot run this kind of in-game panel, so the trainer is distributed through GitHub Releases.
+
+**Q: Can Steam ban me for using it?**
+
+**A:** This is a single-player tool that changes values locally. However, trainers can still cause save or achievement issues. Back up your save first and use it at your own risk.
 
 ## Disclaimer
 
-For personal, offline saves only. Back up your save first. Save corruption, broken achievements or anything else caused by this tool is on you. Don't use it online or commercially.
+For personal, offline saves only. Back up your save before use. You are responsible for any save corruption, achievement issues or other consequences caused by using this tool. Do not use it online or commercially.
 
-## Building from source
+## Development and source code
 
-See [docs/DEVELOPING.md](docs/DEVELOPING.md).
+Build, release and implementation notes are in [docs/DEVELOPING.md](docs/DEVELOPING.md).
 
-Repo: <https://github.com/koilkl/Darkest-Dungeon-2-Trainer>
+Source repository: [koilkl/Darkest-Dungeon-2-Trainer](https://github.com/koilkl/Darkest-Dungeon-2-Trainer)
