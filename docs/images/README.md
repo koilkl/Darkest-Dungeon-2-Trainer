@@ -1,17 +1,10 @@
-# 截图 / GIF 占位目录
+# 截图目录 / Screenshots
 
-把演示图片放到本目录，然后在根目录的 `README.md` / `README.en.md` 里取消对应注释即可。
+README 里用到的图：
 
-建议文件名：
+| 文件 | 内容 |
+|---|---|
+| `desktop-cn.png` | 桌面端中文界面（已连接状态） |
+| `desktop-en.png` | 桌面端 English 界面 |
 
-- `menu-cn.png` —— 汉化后的暂停菜单作弊按钮区
-- `item-trainer.png` —— 物品作弊器窗口
-- `demo.gif` —— 操作演示动图
-
-README 中对应的占位（取消注释）：
-
-```markdown
-![中文作弊菜单](docs/images/menu-cn.png)
-![物品作弊器窗口](docs/images/item-trainer.png)
-![演示 GIF](docs/images/demo.gif)
-```
+重新截图：启动桌面端后，用 `screencapture -x -o -l <window-id> <file>` 按窗口截，保持 2x 原样即可，不要加桌面背景。

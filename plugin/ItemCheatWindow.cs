@@ -8,7 +8,7 @@ using Assets.Code.UI.Controllers;
 using Assets.Code.Utils;
 using UnityEngine;
 
-namespace DD2CheatCn
+namespace DD2Companion
 {
     /// <summary>
     /// 物品作弊器：列出全部物品，点一下“获取”即可直接加入背包，
@@ -60,6 +60,18 @@ namespace DD2CheatCn
             }
         }
 
+        internal static void Toggle()
+        {
+            if (Visible)
+            {
+                Close();
+            }
+            else
+            {
+                Open(null);
+            }
+        }
+
         internal static void Close()
         {
             Visible = false;
@@ -81,7 +93,14 @@ namespace DD2CheatCn
             }
 
             EnsureStyles();
-            _rect = GUI.Window(WindowId, _rect, DrawWindow, "物品作弊器（点击“获取”直接拿取，不受背包上限限制）", _header);
+            _rect = GUI.Window(
+                WindowId,
+                _rect,
+                DrawWindow,
+                Loc.Pick(
+                    "物品作弊器（点击“获取”直接拿取，不受背包上限限制）",
+                    "Item Trainer (click Get to take items directly, ignores inventory limits)"),
+                _header);
         }
 
         private static void EnsureStyles()
@@ -130,31 +149,31 @@ namespace DD2CheatCn
 
             // 顶部工具栏
             GUILayout.BeginHorizontal();
-            GUILayout.Label("搜索:", _label, GUILayout.Width(45f));
-            _search = GUILayout.TextField(_search ?? string.Empty, GUILayout.Width(260f));
-            if (GUILayout.Button("清空", GUILayout.Width(56f)))
+            GUILayout.Label(Loc.Pick("搜索:", "Search:"), _label, GUILayout.Width(52f));
+            _search = GUILayout.TextField(_search ?? string.Empty, GUILayout.Width(200f));
+            if (GUILayout.Button(Loc.Pick("清空", "Clear"), GUILayout.Width(56f)))
             {
                 _search = string.Empty;
             }
 
             GUILayout.Space(12f);
-            GUILayout.Label("数量:", _label, GUILayout.Width(45f));
+            GUILayout.Label(Loc.Pick("数量:", "Qty:"), _label, GUILayout.Width(45f));
             foreach (int q in new[] { 1, 10, 99, 999 })
             {
                 string cap = (_qty == q) ? ("[" + q + "]") : q.ToString();
-                if (GUILayout.Button(cap, GUILayout.Width(54f)))
+                if (GUILayout.Button(cap, GUILayout.Width(46f)))
                 {
                     _qty = q;
                 }
             }
 
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("全部获取", GUILayout.Width(92f)))
+            if (GUILayout.Button(Loc.Pick("全部获取", "Get All"), GUILayout.Width(80f)))
             {
                 AddAll();
             }
 
-            if (GUILayout.Button("关闭", GUILayout.Width(64f)))
+            if (GUILayout.Button(Loc.Pick("关闭", "Close"), GUILayout.Width(58f)))
             {
                 Close();
             }
@@ -167,18 +186,26 @@ namespace DD2CheatCn
             if (inv == null)
             {
                 GUILayout.Space(10f);
-                GUILayout.Label("请先进入一局游戏（旅店 / 驾驶 / 战斗）后再打开本窗口。", _title);
+                GUILayout.Label(
+                    Loc.Pick(
+                        "请先进入一局游戏（旅馆 / 行车 / 战斗）后再打开本窗口。",
+                        "Enter a run (inn / driving / combat) before opening this window."),
+                    _title);
             }
             else
             {
-                GUILayout.Label("共 " + list.Count + " 项。点右侧“获取”直接把该物品加入马车背包。", _label);
+                GUILayout.Label(
+                    Loc.Pick(
+                        "共 " + list.Count + " 项。点右侧“获取”直接把该物品加入马车背包。",
+                        list.Count + " item(s). Click \"Get\" on a row to add it to your stagecoach inventory."),
+                    _label);
                 _scroll = GUILayout.BeginScrollView(_scroll);
                 foreach (Entry e in list)
                 {
                     GUILayout.BeginHorizontal();
                     GUILayout.Label(e.Title, _label, GUILayout.Width(430f));
                     GUILayout.Label(e.Def.m_id, _id, GUILayout.Width(210f));
-                    if (GUILayout.Button("获取", GUILayout.Width(70f)))
+                    if (GUILayout.Button(Loc.Pick("获取", "Get"), GUILayout.Width(70f)))
                     {
                         Add(inv, e.Def, _qty);
                     }

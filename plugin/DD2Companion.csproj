@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
-    <AssemblyName>DD2CheatCn</AssemblyName>
-    <RootNamespace>DD2CheatCn</RootNamespace>
+    <AssemblyName>DD2Companion</AssemblyName>
+    <RootNamespace>DD2Companion</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -45,6 +45,9 @@
 
   <!-- 游戏程序集 -->
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(Dd2ManagedDir)/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(Dd2ManagedDir)/Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(Dd2ManagedDir)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="IronCrown">
       <HintPath>$(Dd2ManagedDir)/IronCrown.dll</HintPath>
       <Private>false</Private>

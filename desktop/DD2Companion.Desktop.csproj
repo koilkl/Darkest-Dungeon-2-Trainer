@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DD2Trainer</AssemblyName>
+    <RootNamespace>DD2Trainer</RootNamespace>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Native" Version="11.3.8"/>
+    <PackageReference Include="Avalonia.Win32" Version="11.3.8"/>
+    <PackageReference Include="Avalonia.Skia" Version="11.3.8"/>
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.8"/>
+    <EmbeddedResource Include="../plugin/bin/Release/DD2Companion.dll" LogicalName="bridge"/>
+    <EmbeddedResource Include="$(FrameworkArchive)" LogicalName="runtime.zip" Condition="'$(FrameworkArchive)' != ''"/>
+    <EmbeddedResource Include="BepInEx-LICENSE.txt" LogicalName="BepInEx-LICENSE.txt"/>
+  </ItemGroup>
+</Project>

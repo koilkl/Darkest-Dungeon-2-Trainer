@@ -1,178 +1,184 @@
-# Darkest Dungeon II 作弊修改器（含作弊菜单汉化）
+# 暗黑地牢2小助手 · DD2 Companion
 
-一个基于 **BepInEx** 的运行时插件，为《暗黑地牢 2 / Darkest Dungeon II》提供：
+《暗黑地牢2》的**独立修改器**：一个桌面启动器 + 一个游戏内面板。不改游戏本体、不进 `mods/`，现有存档照常使用。
 
-- 🀄 **作弊菜单汉化** —— 把游戏内置的英文作弊调试菜单实时翻译成中文。
-- 🎒 **物品修改器** —— 一个可搜索的物品窗口，点一下就把任意物品**直接放进马车背包**（绕过背包上限），不用再一个个刷 / 抽。
-- ⚔️ 配合游戏自带的作弊热键，还能加金币、治疗、跳关、揭示地图等（需开启 `ENABLE_CHEATS`，见下文）。
+**🌐 中文** ｜ [English](README.en.md)
 
-> **English README:** [README.en.md](README.en.md)
+![版本](https://img.shields.io/badge/version-1.0.0-c8a15a?style=flat-square)
+![平台](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a6fa5?style=flat-square)
+![BepInEx](https://img.shields.io/badge/BepInEx-5.4.23-ff8c00?style=flat-square)
+![许可](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)
 
 ---
 
-## ⚠️ 重要：这是"修改器"，不是 "mod"
+## 它是什么
 
-很多人在意的一点：**只要装了 mod，游戏就会切到 mod 专用存档（`mod_profile_`），等于必须重开新档。**
+分两半，各管各的：
 
-本插件**不是 mod**，而是运行时注入的修改器：
-
-| | 官方 mod | 本修改器 |
+| | 桌面端 | 游戏内面板 |
 |---|---|---|
-| 需要放进 `mods/` 目录 | ✅ | ❌ |
-| 走游戏 mod 管理器 / 创意工坊 | ✅ | ❌ |
-| 修改游戏本体数据文件 | 通常 ✅ | ❌ |
-| **强制开新档 / `modded` 模式** | ✅ | ❌ |
-| **可否续用当前正规存档** | ❌ | ✅ |
+| 负责 | 装注入口、启动游戏、选路径、连接状态、中英切换、开关面板 | 所有作弊与解锁功能 |
+| 界面 | 一条工具栏，不堆功能 | `F8` 或左上角小火把，五个页签 |
 
-技术依据（来自游戏代码）：
+桌面端本身不产生界面，它的作用是**把面板送进游戏**：BepInEx 注入 + 插件部署。面板是插件在游戏进程内画的，所以：
 
-- 游戏分两套存档 `profile_*` / `mod_profile_*`，走哪套由 `SaveUtils.inMods` 决定，而它只在**游戏自己的 mod 管理器加载 `StreamingAssets/mods/` 或创意工坊 mod 时**才为真。
-- 另有 `AnalyticsBhv.s_modDetected` 通过**游戏本体 Excel 数据文件哈希**判定，只对游戏本体数据文件敏感。
-- 本插件两者都不碰 → 判定为**非 mod** → 继续使用你现在的存档，**无需开新游戏**。
+- 桌面端关掉，游戏内浮窗会自己收起，不会留一层关不掉的悬浮窗
+- 面板在主菜单阶段也能打开（左上角小火把一直在）
+- 火把和面板是同一个东西的两种状态：面板从火把当前位置展开，收起时火把落回面板左上角，不会跳到旧位置
 
-> 真正会强制开新档的是"把文件塞进 `mods/` 或用创意工坊"那种 mod；本修改器不是。
+两边靠游戏目录里的 `BepInEx/TrainerLink` 文件通道通讯，不联网、不开端口。
 
----
+## 30 秒上手
 
-## 前置条件
+1. 打开 Steam 并登录；**先在游戏里正常退出**（启动器不会替你杀进程）。
+2. 双击 `DD2 Companion.app`（macOS）或 `DD2Trainer.exe`（Windows）。
+3. 点 **启动游戏**。第一次会自动装好运行库与插件，之后启动更快。
+4. 进游戏后按 `F8`（部分 Mac 是 `Fn + F8`），或点左上角的像素小火把，面板出现。
 
-1. **游戏本体**（Steam 版，Windows 或 macOS）。
-2. **BepInEx 5**（运行时插件框架）：
-   - Windows：下载 [BepInEx 5 x64](https://github.com/BepInEx/BepInEx/releases)，解压到游戏根目录（与 `Darkest Dungeon II.exe` 同级）。
-   - macOS：下载 [BepInEx 5 macOS universal (v5.4.23.x)](https://github.com/BepInEx/BepInEx/releases)，解压到游戏根目录，并按官方说明用 `run_bepinex.sh` 启动游戏。
+### 想从 Steam 直接开也带面板
 
----
+桌面端会把注入写进 Steam 这款游戏的启动选项，只需成功一次：
 
-## 安装
+1. 从 Steam 菜单**完全退出 Steam**（关窗口不算，它退出时会回写配置）
+2. 打开一次桌面端，底部提示变成「已设置：以后从 Steam 直接启动也带面板」即可
+3. 之后从 Steam 点开始也会带面板，不存在「先开游戏再开启动器就连不上」
 
-### 方式一：下载 Release 成品包（推荐）
+改动前会把 Steam 配置备份成 `localconfig.vdf.dd2backup`；万一游戏开不起来，去 Steam 把这款游戏的启动选项清空就恢复原样。
 
-1. 到本仓库的 **Releases** 页面下载最新的 `DD2CheatCn-x.x.x.zip`。
-2. 解压，把 `DD2CheatCn.dll` 放进：
-   - Windows： `<游戏目录>\BepInEx\plugins\`
-   - macOS： `<游戏目录>/BepInEx/plugins/`
-3. 也可以直接运行包内的安装脚本：
-   - Windows（PowerShell）：`.\install-windows.ps1 -GameDir "D:\...\Darkest Dungeon II"`
-   - macOS：`./install-macos.sh "/path/to/Darkest Dungeon II"`
+找不到游戏就点 **游戏文件夹**，指向 Steam 里的安装目录；选择会被记住。
 
-### 方式二：自行编译
+> 游戏已经在运行时点启动，只会提示你先退出——强杀再拉起会让 Steam 再开一个不带插件的实例，表现就是黑屏。
 
-见 [从源码构建](#从源码构建)。
+## 游戏内面板
 
----
+| 页签 | 能做什么 |
+|---|---|
+| **队伍** | 游戏速度（滑条 + 当前倍率 + 各档直达，档位跟着游戏走）、英雄对敌伤害倍率（×1/×2/×3/×5/×10）、**秒杀：敌人出现即死**、逐个英雄治疗与减压 |
+| **物资** | 搜索物品 → 选数量 → 直接进背包，不受容量与堆叠限制 |
+| **英雄关系** | 调整队伍内每对英雄的关系值 |
+| **行动** | 征程资源、火炬与怨念、马车整备、区域侦察、秒杀全场、直接进下一旅馆 |
+| **养成头衔** | 希望祭坛（五处：人物 / 旅程 / 物品 / 记忆 / 外观）+ 档案与记忆（技能、记忆槽） |
 
-## 使用
+交互细节：标题栏可拖动，右下角 `◢` 可缩放（520–980 × 600–900），位置与尺寸写进 BepInEx 配置，下次照旧；收起后是**像素小火把**，按住能拖到任意位置，单击展开——面板就在火把当前的位置展开，两者共用一个位置，不是两套坐标。
 
-### 1. 让作弊菜单出现
+面板要改动游戏状态的功能都要求已经进到行车 / 旅馆 / 战斗；在菜单阶段它照样能打开、能看，只是会提示先进入对局。
 
-游戏的作弊按钮区只有在**开启了编辑器选项**时才显示：
+## 养成头衔 · 希望祭坛
 
-- 把 `StreamingAssets/editor_prefs.txt` 里的 `ENABLE_CHEATS` 设为 `true`（若没有该行则添加 `ENABLE_CHEATS-true`）；
-- 启动游戏时带上参数 `-allowEditorPrefs`。
+面板按游戏自己的**五处**分区，和游戏里一一对应（先选一处，下面只显示这一处的养成线）：
 
-> Steam：右键游戏 → 属性 → 启动选项，填入 `-allowEditorPrefs`。
+| 建筑 | 游戏内类别 | 里面是什么 | 粒度 |
+|---|---|---|---|
+| **众生芸芸之城** | 英雄 | 解锁英雄本体、本体属性、**道途**（15 位英雄各一条轨） | 全部 / 单个英雄 |
+| **千涛拍岸之滨** | 旅程 | **旅程**（马车装备槽与容量）、**资源**（开局资源与地点奖励：商人、医院、泉水）、**声望**、**伙伴**（宠物）、**渊狱之炬** | 全部 / 单条轨 |
+| **天工开物之原** | 物品 | 四类奖池：**饰品 / 战斗物品 / 旅馆物品 / 驿站马车装备**，每类 1～3 档（12 张解锁表） | 按类别 / 全部 |
+| **万古如一之林** | 记忆 | 给英雄装备的**记忆**，8 段长线属性 | 点满 |
+| **高耸入云之峰** | 外观 | **配色 / 武器外观 / 皮肤**，纯外观不改属性 | 一键全解 / 按类型 |
+
+两个容易混的点：
+
+- **记忆**（万古如一之林）是装备给英雄的记忆，加属性；**回忆神龛**在远征里，给的是**技能**。技能放在「档案与记忆」页，不混进祭坛。
+- **回忆**（The Recollection）在游戏里只是收藏浏览页，不花蜡烛，也不属于这五处，所以面板里不再单列。
+- **水坝**（The Dam）是教程关的地名，不是祭坛的一处，面板不出现它。
+
+### 三种解锁方式，各自不同
+
+| 类别 | 游戏原本怎么给 | 小助手怎么做 |
+|---|---|---|
+| 人物 / 通用 / 回忆（轨道） | 按顺序逐段花蜡烛，前一段没点不能点后一段 | 三件事一起做：走游戏的购买流程、把这条线「已花蜡烛」直接推到总价、把每个里程碑的解锁 id 写进档案；**临时补足蜡烛，结算后原额还原**，点满不扣你的蜡烛 |
+| 物品（四类奖池） | 花蜡烛抽奖，随机命中表内某个物品 | 直接按解锁表把表内**全部 id** 写进档案，跳过抽奖，不消耗蜡烛 |
+| 外观 / 技能 | 外观在祭坛买，技能靠回忆神龛 5 章 | 直接写对应解锁 id（`pal_`、`_wpn_`、皮肤、`herostory_`） |
+
+**蜡烛**：`+1000`、`9999`、**清零**（卡教程时用）。上限跟着游戏放宽到 9999，不再写死 3000；原版「离开祭坛前必须花完蜡烛」的规则不变。
+
+### 已验证的解锁结果
+
+用一份真实档案核对过（`m_Unlocks` 329 条）：
+
+| 项目 | 结果 |
+|---|---|
+| 轨道 18 条（15 英雄 + 旅程/资源/声望/伙伴/渊狱之炬/回忆） | 每条「已花蜡烛 = 该轨总价」，**18/18 到 100%** |
+| 饰品 | 73/73 |
+| 战斗物品 / 旅馆物品 / 马车装备 | 各 30/30 |
+| 外观（11 位英雄 × 6） | 66/66 |
+| 英雄技能（回忆神龛） | 51/51 |
+
+> 解锁是直接写档案，**界面要重新进一次祭坛或读档才刷新**——不是没生效。
 >
-> macOS 用 `run_bepinex.sh` 启动时，把参数追加在后面：`./run_bepinex.sh -allowEditorPrefs`。
+> 只写解锁 id 是不够的：祭坛界面按「这条线已花掉多少蜡烛」显示点到第几级，所以点满时必须同时推进度，否则会出现「档案里 id 全在、界面上却一格没亮」的假象。物品解锁绕过了抽奖，所以「回忆 x/y」这类抽奖计数不会跟着涨，但图鉴里的东西确实解锁了。
 
-### 2. 汉化
+## 中英切换
 
-作弊菜单区（暂停菜单 Esc 打开）的按钮会自动显示为中文，无需额外操作。
+面板顶部点 `中` / `EN` 立即切换，桌面端和游戏内双向同步、都记住选择。**不用改配置文件、不用重启游戏**。
 
-### 3. 物品修改器
+游戏自带作弊菜单（暂停菜单里那几个按钮）的汉化跟着这个语言走：
 
-1. 进入任意一局游戏（旅店 / 驾驶 / 战斗均可）。
-2. 按 `Esc` 打开暂停菜单 → 点击 **「打开物品作弊器」**。
-3. 在弹出的窗口里：
-   - 顶部**搜索**物品名或 ID；
-   - 选择**数量**（1 / 10 / 99 / 999）；
-   - 点某行的 **「获取」** 直接拿到该物品；或点 **「全部获取」** 一键拿满当前筛选结果。
-4. 点 **「关闭」** 退出窗口。
+- 语言 = 中文 → 汉化那几个按钮
+- 语言 = 英文（或任何非中文）→ 一个字都不改，保持游戏原版
 
-> 物品通过 `AddItemsWithOverflow` 加入，**不受背包容量/物品上限限制**。
+切换语言立刻生效，不用重启。
 
-### 截图
+## 环境要求
 
-<!-- 截图/GIF 占位：把图片放到 docs/images/ 后，取消下面的注释即可显示 -->
-
-<!-- ![中文作弊菜单](docs/images/menu-cn.png) -->
-<!-- ![物品作弊器窗口](docs/images/item-trainer.png) -->
-
-<!-- ![演示 GIF](docs/images/demo.gif) -->
-
----
-
-## 卸载 / 回滚
-
-1. 删除 `<游戏目录>/BepInEx/plugins/DD2CheatCn.dll`。
-2. 如需完全移除 BepInEx：删除 `<游戏目录>/BepInEx/`、`libdoorstop.dylib`（macOS）、`winhttp.dll`（Windows）等注入文件，并去掉启动参数。
-3. 本修改器**不会改动存档**，卸载后存档照常可用。
-
----
+- Windows 10/11 x64，或 macOS（Apple Silicon）
+- Steam 正版《暗黑地牢2》，已登录
+- 游戏内作弊按钮需要 `ENABLE_CHEATS`：启动器会自动写好
 
 ## 从源码构建
 
-需要 [.NET SDK](https://dotnet.microsoft.com/download)（编译目标为 `net472`，SDK 版本不限，实测 dotnet 8/10 均可）。
+```sh
+# 插件（需要游戏已安装，工程会引用游戏的 IronCrown.dll）
+dotnet build plugin/DD2Companion.csproj -c Release
 
-```bash
-git clone https://github.com/koilkl/Darkest-Dungeon-2-Trainer.git
-cd Darkest-Dungeon-2-Trainer/dd2-cheat-cn
+# 桌面端
+dotnet build desktop/DD2Companion.Desktop.csproj -c Release
 
-# macOS（默认路径已按 Steam 版设置，直接编译即可）
-dotnet build -c Release
-
-# 其他路径 / Windows 请覆盖依赖目录
-dotnet build -c Release \
-  -p:Dd2GameDir="/path/to/Darkest Dungeon II" \
-  -p:Dd2ManagedDir="/path/to/Darkest Dungeon II_Data/Managed"   # Windows 是 ..._Data/Managed
+# 出包
+sh scripts/package.sh 1.0.0
+sh scripts/package-desktop.sh
 ```
 
-产物：`dd2-cheat-cn/bin/Release/DD2CheatCn.dll`。
+插件产物：`plugin/bin/Release/DD2Companion.dll`
+桌面端产物：`desktop/bin/Release/net10.0/osx-arm64/DD2Trainer`
 
-打 Release 包：
+## 卸载
 
-```bash
-./scripts/package.sh 1.0.0     # 生成 dist/DD2CheatCn-1.0.0.zip
-```
-
----
+删掉 `<游戏目录>/BepInEx/plugins/DD2Companion.dll` 即可，存档与设置不受影响。桌面端删除应用本体，设置留在 `~/Library/Application Support/DD2Trainer`（macOS）或 `%LOCALAPPDATA%\DD2Trainer`（Windows）。
 
 ## 常见问题
 
-**Q：装了这个会不会被当成 mod、要重开档？**
-A：不会。见上文「这是修改器，不是 mod」。它是运行时注入，不注册进游戏 mod 系统。
+**桌面端一直显示「未连接」**
+说明这一局游戏没有被注入：从 Steam 直接开、而启动选项还没设过，就会出现这种情况。先把 Steam 完全退出，打开一次桌面端让它写好启动选项；或者直接点桌面端的「启动游戏」。
 
-**Q：作弊按钮区/物品窗口没出现？**
-A：确认已开启 `ENABLE_CHEATS` 且启动带 `-allowEditorPrefs`；确认 `DD2CheatCn.dll` 在 `BepInEx/plugins/` 下；查看 `BepInEx/LogOutput.log` 是否有 `DD2 作弊插件启动` 日志。
+**点了启动，游戏一闪就没**
+通常是没有通过 Steam 启动。启动器会注入 `SteamAppId`；手动用终端跑 `run_bepinex.sh` 时也要带上，否则 Steam 会重启进程。
 
-**Q：macOS 上游戏怎么用 BepInEx 启动？**
-A：按 BepInEx 官方 macOS 说明操作：把 `run_bepinex.sh` 放到游戏根目录并设好 `executable_name`，然后通过它启动（或在 Steam 启动选项里指向该脚本）。
+**启动后长时间停在加载画面**
+带工坊模组时首屏本来就慢；面板在场景切换期间完全不绘制，不会拖住加载。等 1～2 分钟，别反复点启动。
 
-**Q：会影响成就吗？**
-A：本修改器不被识别为 mod；用不用由你自行判断，风险自负。
+**祭坛按钮提示「升级数据还没加载」**
+先在游戏里进一次希望祭坛，再回面板点。
 
----
+**能上 Steam 创意工坊吗**
+不能。创意工坊的《暗黑地牢 2》mod 只有一层数据（`manifest.json` + `*.Group.csv` + `Assets/`），游戏自带加载器不执行代码，改不了运行中的内存。这类修改器只能走 BepInEx，发行渠道是 GitHub / Nexus。
+
+**会被 Steam 封号吗**
+这是单机游戏，插件只在本地进程内改数值，不写游戏文件。风险由使用者自行承担，详见下方免责声明。
 
 ## 免责声明
 
-本项目仅供**单人离线**游戏体验与学习交流使用。请勿用于任何联机/竞技场景。使用产生的任何后果由使用者自行承担。游戏版权归 Red Hook Studios 所有。
-
----
+仅供个人单机存档使用。请自行备份存档；因使用本工具造成的存档损坏、成就异常或其他后果由使用者承担。请勿用于联机或商业用途。
 
 ## 目录结构
 
 ```
-.
-├── README.md              # 中文说明（本文件）
-├── README.en.md           # English README
-├── dd2-cheat-cn/          # 插件源码（C# / .NET）
-│   ├── DD2CheatCn.csproj
-│   ├── Plugin.cs          # 入口 + Harmony 补丁
-│   ├── ItemCheatWindow.cs # 物品修改器窗口
-│   └── Cn.cs              # 作弊菜单英中词典
-├── scripts/
-│   ├── package.sh         # 构建 + 打 Release 包
-│   ├── install-macos.sh   # macOS 一键安装到 BepInEx/plugins
-│   └── install-windows.ps1# Windows 一键安装
-└── docs/
-    └── images/            # 截图 / GIF 放这里
+plugin/          BepInEx 插件（DD2Companion.dll）：汉化、游戏内面板、桌面桥
+desktop/         Avalonia 桌面壳（DD2Trainer，App 名 DD2 Companion）：启动、选路径、连接状态
+scripts/         打包与安装脚本
+docs/images/     README 截图
+dist/            构建产物
 ```
+
+插件文件名是 `DD2Companion.dll`（老版本叫 `DD2CheatCn.dll`，升级时会被自动删掉，两个同时存在会导致补丁打两遍、游戏直接崩）。配置文件对应 `BepInEx/config/dd2.companion.cfg`，首次启动会继承老配置里的界面语言。
+
+仓库：<https://github.com/koilkl/Darkest-Dungeon-2-Trainer>

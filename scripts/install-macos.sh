@@ -1,5 +1,5 @@
 #!/bin/sh
-# 将 DD2CheatCn.dll 安装到游戏的 BepInEx/plugins 目录（需先装好 BepInEx 5）
+# 暗黑地牢2小助手：把 DD2Companion.dll 装进游戏的 BepInEx/plugins（需先装好 BepInEx 5）
 # 用法: ./install-macos.sh ["/path/to/Darkest Dungeon II"]
 set -e
 
@@ -15,6 +15,7 @@ fi
 
 PLUGINS="$GAME/BepInEx/plugins"
 mkdir -p "$PLUGINS"
-cp -f "$DLL_DIR/DD2CheatCn.dll" "$PLUGINS/"
-echo "已安装到: $PLUGINS/DD2CheatCn.dll"
+cp -f "$DLL_DIR/DD2Companion.dll" "$PLUGINS/"
+echo "已安装到: $PLUGINS/DD2Companion.dll"
 echo "提示：用参数 -allowEditorPrefs 启动游戏，并在 editor_prefs.txt 里把 ENABLE_CHEATS 设为 true。"
+echo "进游戏后点左上角「小助手」或按 F8；面板顶部可切换中 / EN。"
