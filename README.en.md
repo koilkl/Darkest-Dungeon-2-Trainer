@@ -8,7 +8,7 @@ A trainer for *Darkest Dungeon II*: **a small desktop launcher outside the game,
 ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a6fa5?style=flat-square)
 ![license](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)
 
-![Desktop](docs/images/desktop-cn.png)
+![Desktop](docs/images/desktop-en.png)
 
 ## What it does
 
@@ -44,6 +44,8 @@ Five tabs, nothing cryptic:
 
 ![Panel](docs/images/overlay-cn.png)
 
+*Panel shown with the Chinese UI — click `中` / `EN` at the top to switch it to English.*
+
 - Drag the title bar to move, drag `◢` at the bottom-right to resize; both are remembered
 - Collapsing turns the panel into a pixel torch you can drag anywhere and click to expand — the panel opens right where the torch is
 - The panel opens on the main menu too; features that change the game need you to be driving, in an inn or in combat
@@ -78,23 +80,23 @@ Delete `BepInEx/plugins/DD2Companion.dll` from the game folder — saves and set
 
 ## FAQ
 
-**I clicked the torch / F8 and nothing happens**
-This game session wasn't started with the panel attached. The reliable way is to use **Start game** in the desktop app. To also get the panel when launching straight from Steam: **quit Steam completely** from its menu, then open the desktop app once — it will tell you it's set up.
+**Q: I clicked the torch / F8 and nothing happens?**
+**A:** This game session wasn't started with the panel attached. The reliable way is to use **Start game** in the desktop app. To also get the panel when launching straight from Steam: **quit Steam completely** from its menu, then open the desktop app once — it will tell you it's set up.
 
-**Stuck on the title screen for a long time**
-With Workshop mods installed the first screen is genuinely slow. Give it a minute or two instead of hitting Start again.
+**Q: Stuck on the title screen for a long time?**
+**A:** With Workshop mods installed the first screen is genuinely slow. Give it a minute or two instead of hitting Start again.
 
-**The altar buttons say the data isn't loaded yet**
-Enter the Hope Altar in game once, then go back to the panel.
+**Q: The altar buttons say the data isn't loaded yet?**
+**A:** Enter the Hope Altar in game once, then go back to the panel.
 
-**I unlocked everything but the game looks the same**
-Unlocks are written into the profile; the altar UI only refreshes after you re-enter it or reload the save.
+**Q: I unlocked everything but the game looks the same?**
+**A:** Unlocks are written into the profile; the altar UI only refreshes after you re-enter it or reload the save.
 
-**Is this on the Steam Workshop?**
-No. Workshop items are data mods and can't run this kind of trainer, so it's only published here.
+**Q: Is this on the Steam Workshop?**
+**A:** No. Workshop items are data mods and can't run this kind of trainer, so it's only published here.
 
-**Will Steam ban me?**
-Single-player game, values are only changed locally, no game files are written. Still your own risk — see the disclaimer.
+**Q: Will Steam ban me?**
+**A:** Single-player game, values are only changed locally, no game files are written. Still your own risk — see the disclaimer.
 
 ## Disclaimer
 
