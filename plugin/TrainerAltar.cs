@@ -448,11 +448,11 @@ namespace DD2Companion
             Card();
             Section(T("希望祭坛 · 五处 · 先选一处", "Altar of Hope · five sections · pick one"));
             string[] cities = {
-                T("众生芸芸之城 · 人物", "Living City · heroes"),
-                T("千涛拍岸之滨 · 旅程与外观", "Intrepid Coast · journey & looks"),
-                T("天工开物之原 · 物品", "Working Fields · items"),
-                T("万古如一之林 · 记忆", "Timeless Wood · memories"),
-                T("高耸入云之峰 · 外观", "The Mountain · looks"),
+                T("众生芸芸之城 · 人物", "Living City"),
+                T("千涛拍岸之滨 · 旅程与外观", "Intrepid Coast"),
+                T("天工开物之原 · 物品", "Working Fields"),
+                T("万古如一之林 · 记忆", "Timeless Wood"),
+                T("高耸入云之峰 · 外观", "The Mountain"),
             };
             for (int r = 0; r < 2; r++)
             {

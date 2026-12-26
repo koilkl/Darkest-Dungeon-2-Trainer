@@ -42,7 +42,7 @@ namespace DD2Companion
 
         private Font font;
         private GUIStyle title, chip, muted, label, section, foot, noteStyle, noteErr,
-            button, primary, tab, tabOn, field, frame, card, line, badgeStyle, badgeFrame, badgeTip;
+            button, primary, tab, tabOn, cell, field, frame, card, line, badgeStyle, badgeFrame, badgeTip;
         private readonly System.Collections.Generic.List<Texture2D> swatches = new System.Collections.Generic.List<Texture2D>();
         private MapMgrBhv confirmMap;
         private float confirmUntil;
@@ -190,7 +190,7 @@ namespace DD2Companion
             {
                 // 半成品样式会让后面每一帧都在 GUILayout 里炸；失败就整体丢掉，下一帧重建。
                 label = null; title = null; chip = null; button = null; primary = null; tab = null; tabOn = null;
-                frame = null; card = null; line = null; field = null; badgeStyle = null; badgeTip = null; badgeFrame = null;
+                frame = null; card = null; line = null; field = null; badgeStyle = null; badgeTip = null; badgeFrame = null; cell = null;
                 Plugin.Log?.LogWarning("样式构建失败：" + e);
             }
         }
@@ -263,6 +263,10 @@ namespace DD2Companion
             primary.hover.background = Swatch(.855f, .714f, .443f);
             primary.active.background = Swatch(.694f, .549f, .286f);
 
+            cell = new GUIStyle(button) { fontSize = 12, clipping = TextClipping.Clip, wordWrap = false };
+            cell.padding = new RectOffset(6, 6, 3, 3);
+            cell.margin = new RectOffset(0, 0, 2, 2);
+
             tab = new GUIStyle(button) { fontSize = 13, fixedHeight = 30 };
             tabOn = new GUIStyle(primary) { fontSize = 13, fixedHeight = 30 };
 
@@ -326,14 +330,29 @@ namespace DD2Companion
         private const int PerRow = 5;
         // 内容区宽度 = 窗口 - frame 左右内边距；列宽按这一行实际有几个按钮算，避免超出行尾。
         private float Content => window.width - 60f;
-        private float Col(int n) => Mathf.Max(44f, (Content - (n - 1) * 6f) / Mathf.Max(1, n));
+        // 列宽刻意比“刚好均分”再窄一点：GUILayout 行内还有一个我们读不到的默认间距，
+        // 按均分算宽度，英文长标签会让最后一列顶出卡片。宁可右侧留几像素，也不要越界。
+        private float Col(int n) => Mathf.Max(40f, (Content - (n - 1) * 8f) / Mathf.Max(1, n) - 2f);
         private float ColWidth => Col(PerRow);
         private bool Cell(string text) => Cell(text, PerRow);
         // 不写死宽度：让 GUILayout 均分剩余空间。自己算 Width 一定会被 margin/spacing 的细节坑到右边溢出，
         // 交给 ExpandWidth 之后，行内不管几个按钮都不会顶出卡片。
-        private bool Cell(string text, int n) => GUILayout.Button(text, button, GUILayout.ExpandWidth(true));
-        private static void Gap() => GUILayout.Space(6);
-        private void Row(Action body) { GUILayout.BeginHorizontal(); body(); GUILayout.EndHorizontal(); }
+        // 网格必须给死宽度：GUILayout.Button 的最小宽度等于文字宽度，用 ExpandWidth 时
+        // 英文长标签会把整行顶出卡片右边（表现为最后那一列被面板边缘切掉）。
+        // 宽度按 Content 和列数算出，顺带用省略号兜住放不下的长标签。
+        private bool Cell(string text, int n) => GUILayout.Button(text, cell, GUILayout.Width(Col(n)));
+        private static bool inRow;
+        // 行内已经由 Row() 统一给了 6px 间距，行里再调 Gap() 会把列宽挤出去，直接忽略。
+        private static void Gap() { if (!inRow) GUILayout.Space(6); }
+        private void Row(Action body)
+        {
+            // Col(n) 里按 6px 间距算的列宽，这里把行内间距也钉成 6，两边才对得上。
+            inRow = true;
+            GUILayout.BeginHorizontal();
+            body();
+            GUILayout.EndHorizontal();
+            inRow = false;
+        }
 
         private void OnGUI()
         {
