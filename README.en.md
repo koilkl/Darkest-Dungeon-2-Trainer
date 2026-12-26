@@ -4,9 +4,7 @@ A trainer for *Darkest Dungeon II*: **a small desktop launcher outside the game,
 
 <sub>[中文](README.md) ｜ **English**</sub>
 
-<img alt="version" src="https://img.shields.io/badge/version-1.0.0-c8a15a?style=flat-square" height="20">
-<img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a6fa5?style=flat-square" height="20">
-<img alt="license" src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square" height="20">
+**v1.0.0** ｜ Windows · macOS ｜ MIT
 
 ![Desktop](docs/images/desktop-en.png)
 
