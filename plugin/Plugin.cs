@@ -309,6 +309,9 @@ namespace DD2Companion
                         }
 
                         t.text = after;
+                        // 字体 fallback 是后挂上去的，不清一次网格会保留上一版（方块）的字形。
+                        t.havePropertiesChanged = true;
+                        t.ForceMeshUpdate();
                         hit++;
                     }
                 }
@@ -475,6 +478,31 @@ namespace DD2Companion
         private static TMP_FontAsset _cjkFont;
         private static bool _cjkTried;
 
+        // 判定用的探针字：要能覆盖实际译文里出现的生僻字，否则只会拿到“碰巧烘焙了几个字”的字体。
+        private static readonly char[] CjkProbe = { '暗', '黑', '烛', '缚', '炬', '芸', '涛', '祭', '坛', '渊' };
+
+        private static bool CoversAll(TMP_FontAsset f)
+        {
+            if (f == null)
+            {
+                return false;
+            }
+
+            foreach (char c in CjkProbe)
+            {
+                bool ok;
+                try { ok = f.HasCharacter(c, false, true); }
+                catch { ok = false; }
+
+                if (!ok)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         private static TMP_FontAsset CjkFont()
         {
             if (_cjkTried)
@@ -484,17 +512,23 @@ namespace DD2Companion
 
             _cjkTried = true;
 
+            // 1) 游戏里自带的字体：只认“动态图集”的，且要能覆盖全部探针字。
+            //    之前这里只试了「暗」「希」两个字，结果挑中 ReggaeOne —— 它只是烘焙了那两个字，
+            //    其余汉字全是方块 / 空白，就是“一堆方块字”的来源。
             try
             {
                 foreach (TMP_FontAsset f in Resources.FindObjectsOfTypeAll<TMP_FontAsset>())
                 {
-                    if (f == null || !f.HasCharacter('暗') || !f.HasCharacter('希'))
+                    if (f == null || f.atlasPopulationMode != AtlasPopulationMode.Dynamic)
                     {
                         continue;
                     }
 
-                    _cjkFont = f;
-                    break;
+                    if (CoversAll(f))
+                    {
+                        _cjkFont = f;
+                        break;
+                    }
                 }
             }
             catch
@@ -502,15 +536,23 @@ namespace DD2Companion
                 // ignore
             }
 
+            // 2) 退到自己用系统字体现造一份动态字体。
             if (_cjkFont == null)
             {
-                string[] families = { "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Songti SC", "Microsoft YaHei", "Noto Sans CJK SC", "SimHei" };
+                string[] families = { "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Songti SC", "Microsoft YaHei", "Noto Sans CJK SC", "SimHei", "Arial Unicode MS" };
                 foreach (string family in families)
                 {
                     try
                     {
-                        TMP_FontAsset made = TMP_FontAsset.CreateFontAsset(family, "Regular", 90);
-                        if (made != null && made.HasCharacter('暗'))
+                        TMP_FontAsset made = TMP_FontAsset.CreateFontAsset(family, "Regular", 48);
+                        if (made == null)
+                        {
+                            continue;
+                        }
+
+                        made.atlasPopulationMode = AtlasPopulationMode.Dynamic;
+                        made.isMultiAtlasTexturesEnabled = true;
+                        if (CoversAll(made))
                         {
                             _cjkFont = made;
                             break;
@@ -523,7 +565,9 @@ namespace DD2Companion
                 }
             }
 
-            Plugin.Log?.LogInfo("[字体] 中文字形来源：" + (_cjkFont != null ? _cjkFont.name : "未找到，作弊菜单保持英文"));
+            Plugin.Log?.LogInfo("[字体] 中文字形来源：" + (_cjkFont != null
+                ? _cjkFont.name + (string.IsNullOrEmpty(_cjkFont.sourceFontFile ? _cjkFont.sourceFontFile.name : null) ? "" : " / " + _cjkFont.sourceFontFile.name)
+                : "未找到，作弊菜单保持英文"));
             return _cjkFont;
         }
 
@@ -557,6 +601,10 @@ namespace DD2Companion
                     font.fallbackFontAssetTable.Add(cjk);
                 }
 
+                // 汉化文本的字数远超单张图集容量，不开多图集会在控制台刷 “atlas full” 并回落成方块。
+                cjk.isMultiAtlasTexturesEnabled = true;
+                font.isMultiAtlasTexturesEnabled = true;
+
                 return true;
             }
             catch
@@ -576,6 +624,8 @@ namespace DD2Companion
                     if (!string.Equals(after, t.text) && EnsureCjk(t.font))
                     {
                         t.text = after;
+                        t.havePropertiesChanged = true;
+                        t.ForceMeshUpdate();
                     }
                 }
             }
